@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Compression Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Image Compression Analyzer</h1>
+            <p>Analyze JPEG and WebP compression quality with distortion visualization</p>
+        </header>
+
+        <main>
+            <form id="uploadForm" enctype="multipart/form-data" class="upload-form">
+                <div class="form-section">
+                    <h2>1. Select Images</h2>
+                    <div class="form-group">
+                        <label for="folderInput" class="file-input-label">
+                            <span class="file-input-icon">📁</span>
+                            Select folder with images
+                            <input type="file" id="folderInput" webkitdirectory multiple required>
+                        </label>
+                        <div id="fileCount" class="file-count">No files selected</div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>2. Compression Settings</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="algorithmSelect">Compression algorithm:</label>
+                            <select id="algorithmSelect" class="form-control">
+                                <option value="jpeg">JPEG</option>
+                                <option value="webp">WebP</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="qualityInput">Quality (1-100):</label>
+                            <input type="range" id="qualityInput" min="1" max="100" value="80" class="slider">
+                            <div class="quality-value">
+                                <span id="qualityValue">80</span>%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>3. Zone Analysis Settings</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="zoneWidth">Zone width (px):</label>
+                            <input type="number" id="zoneWidth" min="10" max="1000" value="100" class="form-control">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="zoneHeight">Zone height (px):</label>
+                            <input type="number" id="zoneHeight" min="10" max="1000" value="100" class="form-control">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="processButton" class="btn btn-primary">
+                        <span class="btn-icon">⚡</span>
+                        Process Images
+                    </button>
+                </div>
+            </form>
+
+            <div id="loading" class="loading-container" style="display: none;">
+                <div class="spinner"></div>
+                <p>Processing images...</p>
+                <div class="progress-container">
+                    <div id="progressBar" class="progress-bar"></div>
+                </div>
+            </div>
+
+            <div id="results" class="results-container" style="display: none;">
+                <h2>Processing Complete</h2>
+                <div class="results-info">
+                    <p>Processed images: <span id="processedCount">0</span></p>
+                    <p>Total time: <span id="processingTime">0</span> sec</p>
+                </div>
+                
+                <div class="results-actions">
+                    <a id="viewPdfLink" href="#" target="_blank" class="btn btn-secondary">
+                        <span class="btn-icon">👁️</span>
+                        Preview PDF
+                    </a>
+                    
+                    <a id="downloadLink" href="#" class="btn btn-success">
+                        <span class="btn-icon">📄</span>
+                        Download PDF Report
+                    </a>
+                </div>
+            </div>
+
+            <div id="error" class="error-container" style="display: none;">
+                <h3>Processing Error</h3>
+                <p id="errorMessage"></p>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

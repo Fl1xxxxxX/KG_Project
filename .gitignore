@@ -1,0 +1,7 @@
+.venv
+uploads/
+processed/
+__pycache__/
+.env
+.vscode/
+.idea/

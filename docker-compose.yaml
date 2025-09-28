@@ -1,0 +1,17 @@
+services:
+  image-compression-app:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - uploads_volume:/app/uploads
+      - processed_volume:/app/processed
+    environment:
+      - FLASK_ENV=development
+      - PYTHONUNBUFFERED=1
+      - HOST=0.0.0.0
+    restart: unless-stopped
+
+volumes:
+  uploads_volume:
+  processed_volume:
